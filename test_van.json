@@ -1,0 +1,10 @@
+{
+  "email": "corp_web@cargo.ru",
+  "phone": "+79991112233",
+  "ownerName": "ООО Вектор",
+  "type": "CORPORATE",
+  "sizeModel": "LARGE",
+  "basePrice": 1500.0,
+  "licensesCount": 5,
+  "loaders": [ {"serviceName": "Грузчик-тележка-777", "pricePerHour": 500.0, "expirationDate": "2027-06-01"} ]
+}

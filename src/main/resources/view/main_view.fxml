@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.cargo.van.ui.MainController"
+            prefWidth="1200.0" prefHeight="750.0">
+
+    <!-- Верх. Заголовок и быстрый платеж -->
+    <top>
+        <HBox spacing="15.0" alignment="CENTER_LEFT"
+              style="-fx-background-color: #f0f4f8; -fx-border-color: #d9e2ec; -fx-border-width: 0 0 1 0;">
+            <padding><Insets top="12" right="15" bottom="12" left="15"/></padding>
+            <Label text="VanLogistics — Панель оператора"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2b6cb0;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="payEmailField" promptText="Email клиента для оплаты (или выберите строку)" prefWidth="280.0"/>
+            <Button text="Провести оплату" onAction="#handlePay"
+                    style="-fx-background-color: #2b6cb0; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+        </HBox>
+    </top>
+
+    <!-- Центр. Таблица аренд с сортировкой по всем колонкам -->
+    <center>
+        <TableView fx:id="vansTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="indexCol"      text="№"              prefWidth="45.0"  sortable="false"/>
+                <TableColumn fx:id="emailCol"       text="Email"          prefWidth="160.0" sortable="true"/>
+                <TableColumn fx:id="phoneCol"       text="Телефон"        prefWidth="130.0" sortable="true"/>
+                <TableColumn fx:id="ownerCol"       text="Владелец / Компания" prefWidth="170.0" sortable="true"/>
+                <TableColumn fx:id="typeCol"        text="Тип"            prefWidth="110.0" sortable="true"/>
+                <TableColumn fx:id="sizeCol"        text="Класс"          prefWidth="90.0"  sortable="true"/>
+                <TableColumn fx:id="priceCol"       text="К оплате (руб.)" prefWidth="120.0" sortable="true"/>
+                <TableColumn fx:id="loadersCol"     text="Услуги грузчика" prefWidth="200.0" sortable="true"/>
+                <TableColumn fx:id="statusCol"      text="Статус"         prefWidth="120.0" sortable="true"/>
+            </columns>
+            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+        </TableView>
+    </center>
+
+    <!-- Право. Регистрации новой аренды -->
+    <right>
+        <VBox spacing="10.0" prefWidth="300.0"
+              style="-fx-background-color: #fafafa; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 0 1;">
+            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+            <Label text="Новая аренда" style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+
+            <Label text="Email клиента:"/>
+            <TextField fx:id="emailField" promptText="user@example.com"/>
+
+            <Label text="Телефон:"/>
+            <TextField fx:id="phoneField" promptText="+7 999 000 00 00"/>
+
+            <Label text="Модель фургона / Компания:"/>
+            <TextField fx:id="ownerField" promptText="ГАЗель Бизнес"/>
+
+            <Label text="Тип клиента:"/>
+            <ComboBox fx:id="typeCombo" maxWidth="Infinity"/>
+
+            <Label text="Класс фургона:"/>
+            <ComboBox fx:id="sizeCombo" maxWidth="Infinity"/>
+
+            <Label text="Базовая стоимость (руб.):"/>
+            <TextField fx:id="priceField" promptText="2500"/>
+
+            <Label text="Количество лицензий (только для юрлиц):"/>
+            <TextField fx:id="licensesField" text="1" disable="true"/>
+
+            <Label text="Услуги грузчика:" style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+            <CheckBox fx:id="cbCrew"      text="Грузчик-тележка (+500 руб./ч)"/>
+            <CheckBox fx:id="cbTeam"      text="Бригада-2 (+900 руб./ч)"/>
+            <CheckBox fx:id="cbRigger"    text="Такелажник (+1500 руб./ч)"/>
+
+            <Button text="Зарегистрировать" onAction="#handleRegister" maxWidth="Infinity"
+                    style="-fx-background-color: #2f855a; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+        </VBox>
+    </right>
+
+    <!-- Низ. Аналитика Stream API -->
+    <bottom>
+        <HBox spacing="30.0" alignment="CENTER_LEFT"
+              style="-fx-background-color: #edf2f7; -fx-border-color: #cbd5e0; -fx-border-width: 1 0 0 0;">
+            <padding><Insets top="10" right="15" bottom="10" left="15"/></padding>
+            <Label fx:id="totalClientsLabel"  text="Клиентов в базе: 0"
+                   style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+            <Label fx:id="totalRevenueLabel"  text="Прогнозируемая выручка: 0.00 руб."
+                   style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+            <Label fx:id="largeCountLabel"    text="Больших фур (LARGE): 0"
+                   style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+        </HBox>
+    </bottom>
+</BorderPane>
